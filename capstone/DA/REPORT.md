@@ -3,7 +3,7 @@
 Chép tệp này thành `capstone/DA/REPORT.md` rồi thay mọi dấu "…" bằng nội dung của nhóm. Mỗi kết luận trỏ tới một chi tiết có ngày hoặc nguồn trong hồ sơ. Chấm theo [`Rubric.md`](../../Rubric.md).
 
 - **Nhóm:** DA
-- **Thành viên:** Nguyễn Khánh Duy
+- **Thành viên:** Nguyễn Khánh Duy, Nguyễn Duy Anh
 - **Ca được giao:** london-whale-jpmorgan-2012
 
 > [!TIP]
@@ -71,13 +71,13 @@ Từ lúc lỗi bắt đầu đến lúc được phát hiện và xử lý. Kho
 
 | Mục | Nội dung |
 |---|---|
-| Tên kiểm soát | |
-| Đặt ở đâu | |
-| Ngưỡng hoặc điều kiện | |
-| Người ký (một chức danh) | |
-| Tự động thế nào | |
-| Bằng chứng để lại | |
-| Đáng làm không | |
+| Tên kiểm soát | Kiểm soát toàn vẹn công thức & khóa chỉnh sửa bảng tính tính toán rủi ro (EUC Formula Integrity & Hash Verification Check) |
+| Đặt ở đâu | Kho lưu trữ tập trung các bảng tính tính toán rủi ro (Central EUC Repository) trước bước đọc dữ liệu vào hệ thống tổng hợp báo cáo VaR hàng ngày. |
+| Ngưỡng hoặc điều kiện | 0 sai lệch mã băm (checksum/hash) đối với các ô chứa công thức tính toán (formula cells) so với bản mẫu đã được kiểm toán; 0% tệp Excel được phép đọc vào hệ thống báo cáo nếu nằm ngoài thư mục khóa quyền ghi hoặc chứa công thức bị sửa đổi chưa phê duyệt. |
+| Người ký (một chức danh) | Trưởng phòng Kiểm soát Rủi ro Thị trường (Head of Market Risk Control) |
+| Tự động thế nào | Hệ thống kiểm soát EUC tự động quét cấu trúc ô công thức (formula audit script) và đối chiếu mã băm SHA-256 của tệp bảng tính mỗi tối trước khi chạy job tổng hợp; nếu phát hiện công thức bị thay đổi (như đổi phép tính trung bình thành tổng) hoặc tệp chưa được khóa quyền ghi, hệ thống tự động từ chối nạp dữ liệu và gửi cảnh báo cho bộ phận Kiểm soát Rủi ro. |
+| Bằng chứng để lại | Nhật ký kiểm tra mã băm tệp hàng ngày (Daily EUC Hash & Formula Audit Logs) và lịch sử kiểm soát phiên bản tệp (Version Control Diff History). |
+| Đáng làm không | Rất đáng làm. Giả định: Chi phí triển khai công cụ giám sát EUC và viết script kiểm tra mã băm công thức là ~15.000 USD + chi phí rà soát cảnh báo ~40 USD/ngày × 250 ngày giao dịch/năm = 25.000 USD/năm. So với rủi ro thiệt hại kỳ vọng do lỗi công thức thủ công gây ra (xác suất xảy ra lỗi nhập/sửa công thức trên bảng tính vận hành hàng ngày là 10%/năm × thiệt hại trung bình nếu không chặn kịp 300 triệu USD = 30.000.000 USD/năm), chi phí kiểm soát chỉ bằng 0,08% giá trị rủi ro kỳ vọng. |
 
 ## Đề xuất của nhóm
 
